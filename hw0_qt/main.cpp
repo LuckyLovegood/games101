@@ -2,6 +2,8 @@
 #include<Eigen/Core>
 #include<Eigen/Dense>
 #include<iostream>
+#include "TriangleUtils.h"
+
 
 int main(){
 
@@ -81,5 +83,38 @@ int main(){
     std::cout << "Original Point P: \n" << p << std::endl;
     std::cout << "Transformed Point P': \n" << p_transformed << std::endl;
 
+
+
+
+
+
+    // --- 动态测试 isPointInTriangle 函数 ---
+    std::cout << "\n--- Point in Triangle Test ---" << std::endl;
+
+    // 1. 定义三角形顶点 (你可以随时修改这里的数值)
+    Eigen::Vector2f v1(0.0f, 0.0f);
+    Eigen::Vector2f v2(2.0f, 0.0f);
+    Eigen::Vector2f v3(1.0f, 2.0f);
+
+    // 2. 定义待测点 (你可以随时修改这里的数值)
+    Eigen::Vector2f p_test(3.0f, 3.0f);
+
+    // 3. 执行判断
+    bool result = isPointInTriangle(p_test, v1, v2, v3);
+
+    // 4. 动态输出 (不写死坐标)
+    std::cout << "Triangle Vertices: "
+              << "A(" << v1.x() << ", " << v1.y() << "), "
+              << "B(" << v2.x() << ", " << v2.y() << "), "
+              << "C(" << v3.x() << ", " << v3.y() << ")" << std::endl;
+
+    std::cout << "Checking Point: "
+              << "P(" << p_test.x() << ", " << p_test.y() << ")" << std::endl;
+
+    std::cout << "Result: The point is "
+              << (result ? "INSIDE" : "OUTSIDE") << " the triangle." << std::endl;
+
+    // 进阶技巧：利用 Eigen 的 transpose() 可以一行打印向量
+    std::cout << "Point P coords: " << p_test.transpose() << std::endl;
     return 0;
 }
